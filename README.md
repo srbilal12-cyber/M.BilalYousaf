@@ -17,11 +17,11 @@ Built with **React 18**, **Tailwind CSS**, and **Vite**, adhering strictly to **
    - All content is verified, polished, and finalized with zero placeholder tags.
    - Clean profile links to [GitHub (`srbilal12-cyber`)](https://github.com/srbilal12-cyber) and [LinkedIn](https://www.linkedin.com/in/muhammad-bilal-yousaf-a2a93140b).
 
-3. **Featured Project: HemoScan (Exclusively Showcased)**:
-   - Live prototype: [https://hemo-scan--srbilal12.replit.app/](https://hemo-scan--srbilal12.replit.app/)
-   - Prominent mandatory medical disclaimer: *"Research prototype, not a medical device."*
-   - Structured 5-point engineering case study: **The Problem**, **Engineering Approach**, **Current Prototype Results**, **Known Limitations & Edge Cases**, and **Key Learnings**.
-   - Vector architecture blueprint preview (`assets/hemoscan_preview.svg`).
+3. **Upcoming Project: UniBridge**:
+   - A student-focused platform planned to connect university students across Pakistan.
+   - Intended to help students discover peers, share opportunities, and collaborate on ideas and projects.
+   - Currently in the planning stage; no live product is claimed.
+
 
 4. **Professional Contact & Privacy Protection**:
    - Direct channels: Email (`srbilal12@gmail.com`), LinkedIn, GitHub.
@@ -49,7 +49,6 @@ cyber-portfolio/
 ├── README.md                       # Documentation & setup guide
 ├── assets/
 │   ├── bilal_headshot.jpg          # Profile photo (450x450)
-│   ├── hemoscan_preview.svg        # HemoScan optical signal pipeline blueprint
 │   └── Muhammad_Bilal_Yousaf_Resume.html  # Standalone resume document
 └── src/
     ├── main.jsx                    # React Vite entrypoint
@@ -61,7 +60,7 @@ cyber-portfolio/
         ├── Navbar.jsx              # Sticky header with theme toggle & mobile drawer
         ├── Hero.jsx                # Headshot, availability badge, headline & CTAs
         ├── About.jsx               # Student bio, CUST education card & coursework
-        ├── HemoScanCaseStudy.jsx   # Full HemoScan case study & medical disclaimer
+        ├── UpcomingProject.jsx    # Upcoming UniBridge project overview
         ├── Skills.jsx              # Grouped tags (Proficient, Familiar, Currently Learning)
         ├── Certifications.jsx      # TryHackMe practice, university labs & roadmap
         ├── Contact.jsx             # Contact form, direct email & social links
