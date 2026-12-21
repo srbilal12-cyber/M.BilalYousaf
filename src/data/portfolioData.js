@@ -1,7 +1,7 @@
 /**
  * Portfolio Data Source of Truth
  * Professional, recruiter-friendly profile for Muhammad Bilal Yousaf.
- * Focused exclusively on real academic work, skills, and the flagship project HemoScan.
+ * Highlights academic work, skills, and upcoming projects.
  */
 
 export const PORTFOLIO_DATA = {
@@ -21,7 +21,6 @@ export const PORTFOLIO_DATA = {
     linkedin: "https://www.linkedin.com/in/muhammad-bilal-yousaf-a2a93140b",
     email: "srbilal12@gmail.com",
     resumeUrl: "./Muhammad_Bilal_Yousaf_Resume.html",
-    hemoscanLive: "https://hemo-scan--srbilal12.replit.app/",
     tryhackme: "https://tryhackme.com/p/BilalYousaf"
   },
 
@@ -55,20 +54,11 @@ export const PORTFOLIO_DATA = {
     disclaimer: "Academic demo only; not an official election platform and not connected to ECP or biometric verification."
   }],
 
-  featuredProject: {
-    title: "HemoScan",
-    subtitle: "AI-Assisted Non-Invasive Hemoglobin Estimation Prototype",
-    disclaimer: "Research prototype, not a medical device. This software is developed solely for academic exploration and optical signal experimentation. It is not approved by regulatory bodies and must never be used as a substitute for professional clinical medical advice, certified laboratory blood testing, or clinical diagnosis.",
-    liveUrl: "https://hemo-scan--srbilal12.replit.app/",
-    githubUrl: "https://github.com/srbilal12-cyber",
-    techTags: ["Python", "Computer Vision", "Photoplethysmography (PPG)", "React", "Replit"],
-    caseStudy: {
-      problem: "Traditional hemoglobin testing requires an invasive blood draw via needles, trained phlebotomists, sterile consumables, and physical visits to clinical pathology laboratories. For patients requiring frequent hemoglobin monitoring, as well as populations in rural or low-resource settings, this creates substantial barriers in cost, accessibility, and physical discomfort.",
-      approach: "Explored whether smartphone camera sensors can capture microvascular color variations in fingertip capillary beds using photoplethysmography (PPG). When illuminated by the camera LED flash, blood volume oscillations alter light absorption across red, green, and blue optical channels. The prototype extracts RGB intensity ratios, normalizes baseline signal noise, and applies regression modeling to estimate hemoglobin concentration ranges.",
-      result: "Built a functional web application prototype deployed on Replit that processes live camera feeds or frame captures, isolates the region of interest, computes colorimetric intensity shifts, and presents estimated hemoglobin figures alongside standard reference categories.",
-      limitations: "The system remains a research prototype with significant constraints: high sensitivity to ambient light inconsistency, hardware variability across different smartphone camera sensors (auto-exposure and white-balance adjustments), skin tone variations, inconsistent finger contact pressure, and a lack of clinical trial validation against gold-standard laboratory hematology analyzers.",
-      learned: "Learned practical computer vision preprocessing, digital signal filtering, techniques for isolating optical noise from biological signals, and the critical ethical responsibility of communicating system limitations through explicit disclaimers in biomedical applications."
-    }
+  upcomingProject: {
+    title: "UniBridge",
+    status: "Upcoming Project",
+    subtitle: "A student connection and collaboration platform for Pakistan",
+    description: "UniBridge is an upcoming student-focused platform designed to connect university students across Pakistan, helping them discover peers, share opportunities, and collaborate on ideas and projects."
   },
 
   skills: {
