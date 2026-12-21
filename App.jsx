@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
-import { HemoScanCaseStudy } from './components/HemoScanCaseStudy';
+import { UpcomingProject } from './UpcomingProject';
 import { Skills } from './components/Skills';
 import { Certifications } from './components/Certifications';
 import { Contact } from './components/Contact';
@@ -58,7 +58,7 @@ export default function App() {
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <Hero />
         <About />
-        <HemoScanCaseStudy />
+        <UpcomingProject />
         <Skills />
         <Certifications />
         <Contact />
