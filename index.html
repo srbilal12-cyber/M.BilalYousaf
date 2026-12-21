@@ -422,11 +422,13 @@
 
   <style id="profile-backdrop-and-menu">
     .profile-stage { isolation:isolate; padding:1.1rem 1.35rem 1rem; }
-    .profile-backdrop { position:absolute; z-index:0; width:clamp(230px,30vw,340px); height:clamp(230px,30vw,340px); top:50%; left:50%; transform:translate(-50%,-53%); pointer-events:none; }
-    .profile-backdrop::before { content:""; position:absolute; inset:9%; border-radius:2rem; transform:rotate(45deg); background:linear-gradient(135deg,rgba(16,185,129,.16),rgba(14,165,233,.10) 55%,rgba(245,158,11,.12)); border:1px solid rgba(16,185,129,.22); }
-    .profile-backdrop::after { content:""; position:absolute; inset:19%; border-radius:50%; border:1px dashed rgba(16,185,129,.48); }
-    .profile-backdrop span { position:absolute; width:9px; height:9px; border-radius:50%; background:#10b981; box-shadow:0 0 0 5px rgba(16,185,129,.12); }
-    .profile-backdrop span:nth-child(1){top:8%;left:48%}.profile-backdrop span:nth-child(2){right:7%;top:55%;background:#0ea5e9}.profile-backdrop span:nth-child(3){left:12%;bottom:13%;background:#f59e0b}
+    .profile-backdrop { position:absolute; z-index:0; width:clamp(245px,30vw,350px); height:clamp(245px,30vw,350px); top:50%; left:50%; transform:translate(-50%,-53%); pointer-events:none; border-radius:50%; background:radial-gradient(circle,rgba(16,185,129,.17) 0%,rgba(16,185,129,.09) 38%,rgba(14,165,233,.055) 56%,transparent 72%); }
+    .profile-backdrop::before { content:""; position:absolute; inset:8%; border-radius:50%; border:1px solid rgba(16,185,129,.24); box-shadow:0 0 34px rgba(16,185,129,.08),inset 0 0 28px rgba(16,185,129,.05); }
+    .profile-backdrop::after { content:""; position:absolute; inset:1%; border-radius:50%; border:1px solid rgba(100,116,139,.14); }
+    #portfolio-menu-icon line { transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .2s ease; transform-box:fill-box; transform-origin:center; }
+    #portfolio-menu-btn.is-open #portfolio-menu-icon .menu-line-top { transform:translateY(5px) rotate(45deg); }
+    #portfolio-menu-btn.is-open #portfolio-menu-icon .menu-line-middle { opacity:0; transform:scaleX(.25); }
+    #portfolio-menu-btn.is-open #portfolio-menu-icon .menu-line-bottom { transform:translateY(-5px) rotate(-45deg); }
     #portfolio-menu-panel { position:fixed; z-index:60; top:5.1rem; right:max(1rem,calc((100vw - 1120px)/2 + 1rem)); width:min(19rem,calc(100vw - 2rem)); transform-origin:top right; opacity:0; transform:translateY(-10px) scale(.96); pointer-events:none; transition:opacity .22s ease,transform .22s cubic-bezier(.2,.8,.2,1); }
     #portfolio-menu-panel.menu-visible { opacity:1; transform:translateY(0) scale(1); pointer-events:auto; }
     #portfolio-menu-panel a { display:flex; align-items:center; gap:.8rem; padding:.75rem .85rem; border-radius:.8rem; color:inherit; font-size:.9rem; font-weight:600; transition:background .18s ease,color .18s ease,transform .18s ease; }
@@ -462,7 +464,7 @@
         <span id="theme-icon-container" aria-hidden="true"><svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
       </button>
       <button id="portfolio-menu-btn" type="button" aria-expanded="false" aria-controls="portfolio-menu-panel" aria-label="Open navigation menu" class="ml-2 inline-flex h-10 items-center gap-2 rounded-full border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-700 shadow-sm transition-all hover:border-emerald-500 hover:text-emerald-700 focus-visible:ring-2 focus-visible:ring-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:text-emerald-300">
-        <svg id="portfolio-menu-icon" class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg id="portfolio-menu-icon" class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line class="menu-line-top" x1="4" y1="7" x2="20" y2="7"/><line class="menu-line-middle" x1="4" y1="12" x2="20" y2="12"/><line class="menu-line-bottom" x1="4" y1="17" x2="20" y2="17"/></svg>
         <span class="hidden sm:inline">Menu</span>
       </button>
 
@@ -1176,7 +1178,7 @@
         portfolioMenuPanel.setAttribute('aria-hidden', 'true');
         portfolioMenuBtn.setAttribute('aria-expanded', 'false');
         portfolioMenuBtn.setAttribute('aria-label', 'Open navigation menu');
-        portfolioMenuIcon.innerHTML = '<path d="M4 7h16M4 12h16M4 17h16"/>';
+        portfolioMenuBtn.classList.remove('is-open');
       }
       if (portfolioMenuBtn && portfolioMenuPanel) {
         portfolioMenuBtn.addEventListener('click', function() {
@@ -1186,7 +1188,7 @@
           portfolioMenuPanel.setAttribute('aria-hidden', 'false');
           portfolioMenuBtn.setAttribute('aria-expanded', 'true');
           portfolioMenuBtn.setAttribute('aria-label', 'Close navigation menu');
-          portfolioMenuIcon.innerHTML = '<path d="M18 6 6 18M6 6l12 12"/>';
+          portfolioMenuBtn.classList.add('is-open');
         });
         portfolioMenuPanel.querySelectorAll('a').forEach(function(link) { link.addEventListener('click', closePortfolioMenu); });
         document.addEventListener('click', function(event) {
