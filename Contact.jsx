@@ -266,7 +266,7 @@ export const Contact = () => {
                     rows={4}
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="Hello Bilal, we reviewed your profile and HemoScan case study..."
+                    placeholder="Hello Bilal, I would like to discuss a potential opportunity..."
                     className="w-full px-3.5 py-2.5 rounded-lg text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-colors resize-y"
                   ></textarea>
                 </div>
