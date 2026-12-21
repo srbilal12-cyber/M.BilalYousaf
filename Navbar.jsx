@@ -27,7 +27,7 @@ export const Navbar = ({ theme, toggleTheme }) => {
 
   const navLinks = [
     { name: 'About', href: '#about' },
-    { name: 'HemoScan', href: '#hemoscan' },
+    { name: 'UniBridge', href: '#unibridge' },
     { name: 'Skills', href: '#skills' },
     { name: 'Practice', href: '#practice' },
     { name: 'Contact', href: '#contact' },
