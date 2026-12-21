@@ -305,47 +305,8 @@
       main section .max-w-\\[1120px\\] { padding-left: 1.5rem; padding-right: 1.5rem; }
     }
 
-    /* A subtle animated emerald-to-blue orbit around the profile portrait */
-    .hero-portrait-orbit {
-      isolation: isolate;
-      z-index: 0;
-    }
-    .hero-portrait-orbit::before {
-      content: "";
-      position: absolute;
-      inset: -11px;
-      border-radius: 50%;
-      padding: 2px;
-      background: conic-gradient(from 0deg, transparent 0deg, #10b981 65deg, #67e8f9 125deg, #3b82f6 180deg, transparent 235deg, transparent 360deg);
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      animation: portraitOrbitSpin 5s linear infinite;
-      pointer-events: none;
-      z-index: 0;
-    }
-    .hero-portrait-orbit::after {
-      content: "";
-      position: absolute;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      top: 4%;
-      right: 1%;
-      background: #34d399;
-      box-shadow: 0 0 12px #34d399, 0 0 22px #0ea5e9;
-      animation: portraitOrbitSpin 5s linear infinite;
-      transform-origin: -85px 85px;
-      pointer-events: none;
-      z-index: 2;
-    }
-    @keyframes portraitOrbitSpin {
-      to { transform: rotate(360deg); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .hero-portrait-orbit::before,
-      .hero-portrait-orbit::after { animation: none; }
-    }
+    /* Keep the portrait clean and still; no artificial orbit or glow. */
+    .hero-portrait-orbit::before, .hero-portrait-orbit::after { content: none !important; animation: none !important; }
 
     /* Keep the hero portrait centered and compact on phones; use the same portrait in the header brand. */
     @media (max-width: 767px) {
@@ -447,7 +408,7 @@
   </a>
 
   <!-- ==================== HEADER & NAVBAR ==================== -->
-  <header id="site-header" class="sticky top-0 z-40 w-full transition-all duration-200 bg-slate-900/95 dark:bg-[#090d16]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+  <header id="site-header" class="sticky top-0 z-40 w-full transition-all duration-200 bg-white/95 dark:bg-[#090d16]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
     <div class="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       
       <!-- Brand Logo -->
@@ -457,6 +418,10 @@
         </span>
         <span class="tracking-tight">Muhammad Bilal Yousaf</span>
       </a>
+
+      <button id="theme-toggle-btn" type="button" aria-label="Switch to light theme" title="Toggle light/dark theme" class="ml-auto md:ml-4 inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 shadow-sm transition-colors hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-amber-300 dark:hover:bg-slate-800">
+        <span id="theme-icon-container" aria-hidden="true"><svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+      </button>
 
       <!-- Desktop Navigation Links -->
       <nav aria-label="Main Navigation" class="hidden md:flex items-center gap-6">
@@ -555,12 +520,12 @@
 
           <!-- Headshot Column -->
           <div class="flex-shrink-0">
-            <div class="relative group hero-portrait-orbit">
-              <div class="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-emerald-500/20 via-teal-500/10 to-blue-500/20 blur-sm pointer-events-none"></div>
+            <div class="relative group flex flex-col items-center">
+              
               <div class="relative z-10 w-40 h-40 sm:w-48 sm:h-48 lg:w-56 lg:h-56 rounded-full overflow-hidden border-2 border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 shadow-md">
                 <img src="./bilal_headshot.jpg" alt="Muhammad Bilal Yousaf - BS Cybersecurity student at CUST" class="w-full h-full object-cover object-center" width="224" height="224" />
               </div>
-              <div class="absolute z-20 -bottom-5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm text-[11px] font-mono font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">
+              <div class="mt-3 inline-flex items-center px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-mono font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">
                 CUST Student
               </div>
             </div>
@@ -1052,7 +1017,7 @@
 
       <div class="mt-8 pt-6 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono text-slate-400 dark:text-slate-500">
         <p>&copy; 2026 Muhammad Bilal Yousaf. All rights reserved.</p>
-        <p>Designed with WCAG AA compliance &bull; Clean modern typography</p>
+        
       </div>
 
     </div>
@@ -1066,6 +1031,7 @@
       const themeToggleBtn = document.getElementById('theme-toggle-btn');
       const themeToggleBtnMobile = document.getElementById('theme-toggle-btn-mobile');
       const themeIconContainer = document.getElementById('theme-icon-container');
+      const themeToggleLabel = document.getElementById('theme-toggle-btn');
 
       function getSavedTheme() {
         try {
@@ -1083,6 +1049,10 @@
         }
         if (themeToggleBtnMobile) {
           themeToggleBtnMobile.innerHTML = theme === 'dark' ? sunSvg : moonSvg;
+        }
+        if (themeToggleLabel) {
+          themeToggleLabel.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+          themeToggleLabel.setAttribute('title', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
         }
       }
 
