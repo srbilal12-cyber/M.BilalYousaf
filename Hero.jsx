@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowDown, FileText, ArrowUpRight, Github, Linkedin, Mail, Sparkles } from 'lucide-react';
+import { ArrowDown, FileText, ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 export const Hero = () => {
@@ -58,11 +58,10 @@ export const Hero = () => {
               </a>
 
               <a
-                href="#hemoscan"
+                href="#unibridge"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700/80 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 transition-all focus-visible:ring-2 focus-visible:ring-emerald-500"
               >
-                <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-                <span>Featured Project (HemoScan)</span>
+                <span>Upcoming Project (UniBridge)</span>
                 <ArrowDown className="w-3.5 h-3.5 opacity-70" aria-hidden="true" />
               </a>
 
