@@ -421,7 +421,7 @@
   </style>
 
   <style id="profile-backdrop-and-menu">
-    .profile-stage { isolation:isolate; padding:1.1rem 1.35rem 1rem; }
+    .profile-stage { isolation:isolate; padding:1.1rem 1.35rem 1rem; transform:translateY(2.25rem); }
     .profile-backdrop { position:absolute; z-index:0; width:clamp(265px,33vw,370px); height:clamp(265px,33vw,370px); top:44%; left:50%; transform:translate(-50%,-53%); pointer-events:none; border-radius:50%; background:radial-gradient(circle,rgba(16,185,129,.17) 0%,rgba(16,185,129,.09) 38%,rgba(14,165,233,.055) 56%,transparent 72%); }
     .profile-backdrop::before { content:""; position:absolute; inset:8%; border-radius:50%; border:1px solid rgba(16,185,129,.28); border-left-color:rgba(16,185,129,.75); border-right-color:rgba(16,185,129,.12); box-shadow:0 0 34px rgba(16,185,129,.08),inset 0 0 28px rgba(16,185,129,.05); animation:orbit-clockwise 18s linear infinite; }
     .profile-backdrop::after { content:""; position:absolute; inset:1%; border-radius:50%; border:1px dashed rgba(100,116,139,.28); border-top-color:rgba(14,165,233,.7); border-bottom-color:rgba(16,185,129,.55); animation:orbit-counter 26s linear infinite; }
@@ -440,7 +440,7 @@
     #portfolio-menu-panel.menu-visible { opacity:1; transform:translateY(0) scale(1); pointer-events:auto; }
     #portfolio-menu-panel a { display:flex; align-items:center; padding:.58rem .72rem; border-radius:.65rem; color:inherit; font-size:.84rem; line-height:1.25; font-weight:600; transition:background .18s ease,color .18s ease,transform .18s ease; }
     #portfolio-menu-panel a:hover { background:rgba(16,185,129,.10); color:#059669; transform:translateX(3px); }
-    @media (max-width:767px){ .profile-stage{padding:.5rem .5rem .8rem}.profile-backdrop{width:235px;height:235px} #portfolio-menu-panel{top:4.7rem;right:.75rem;width:min(14.5rem,calc(100vw - 1.5rem))} }
+    @media (max-width:767px){ .profile-stage{padding:.5rem .5rem .8rem;transform:translateY(1.5rem)}.profile-backdrop{width:235px;height:235px} #portfolio-menu-panel{top:4.7rem;right:.75rem;width:min(14.5rem,calc(100vw - 1.5rem))} }
     @media (prefers-reduced-motion:reduce){#portfolio-menu-panel,.profile-backdrop::before,.profile-backdrop::after,.profile-backdrop span{animation:none!important;transition:none!important}}
   </style>
 
