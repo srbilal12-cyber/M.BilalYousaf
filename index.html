@@ -396,6 +396,30 @@
     }
   </style>
 
+
+  <style id="header-layout-polish">
+    #site-header > div:first-child > a:first-child { min-width: 0; }
+    #site-header > div:first-child > a:first-child > span:last-child {
+      color: #f1f5f9;
+      white-space: nowrap;
+    }
+    #site-header #theme-toggle-btn { flex: 0 0 2.5rem; }
+    @media (max-width: 767px) {
+      #site-header > div:first-child > a:first-child > span:last-child {
+        max-width: calc(100vw - 150px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: clamp(.68rem, 3.5vw, .85rem);
+      }
+    }
+    @media (prefers-color-scheme: light) {
+      html:not(.dark) #site-header > div:first-child > a:first-child > span:last-child {
+        color: #0f172a;
+      }
+    }
+    html.light #site-header > div:first-child > a:first-child > span:last-child { color: #0f172a; }
+  </style>
+
 </head>
 <body class="min-h-screen bg-slate-50 dark:bg-[#090d16] text-slate-800 dark:text-slate-100 antialiased selection:bg-emerald-500 selection:text-white transition-colors duration-200">
 
