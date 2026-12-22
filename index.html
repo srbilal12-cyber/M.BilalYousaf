@@ -54,39 +54,36 @@
 
   <!-- Typography: Sora (Headings), Inter (Body), JetBrains Mono (Labels/Code) -->
   <style>
-    /* Smooth marquee for the social links: continuous, one line, touch/drag supported */
+    /* Seamless left-moving social marquee: the second group exactly repeats the first. */
     .connect-marquee {
       width: 100%;
       max-width: 100%;
       overflow: hidden;
       position: relative;
-      touch-action: pan-y;
-      cursor: grab;
       -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
       mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
     }
-    .connect-marquee.is-dragging { cursor: grabbing; }
     .connect-track {
       display: flex;
       align-items: center;
-      gap: 0;
       width: max-content;
       white-space: nowrap;
       will-change: transform;
-      animation: connectTrainRide 24s linear infinite;
+      animation: connectTrainRide 22s linear infinite;
     }
     .connect-group {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 1.25rem;
       flex: 0 0 auto;
+      padding-right: 1.25rem;
     }
-    .connect-track:hover,
-    .connect-marquee:focus-within .connect-track { animation-play-state: paused; }
-    .connect-marquee .connect-item { flex: 0 0 auto; }
+    .connect-item { flex: 0 0 auto; }
+    .connect-track a { text-decoration: none; }
+    .connect-track a:hover { color: #10b981; }
     @keyframes connectTrainRide {
-      from { transform: translateX(-50%); }
-      to { transform: translateX(0); }
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
     }
     @media (prefers-reduced-motion: reduce) {
       .connect-track { animation: none; }
@@ -524,10 +521,34 @@
             <div class="connect-marquee pt-3 border-t border-slate-100 dark:border-slate-800/60" aria-label="Connect links">
               <div class="connect-track" id="connectTrack">
                 <div class="connect-group">
-                  
+                  <span class="connect-item text-xs font-mono font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Connect</span>
+                  <a class="connect-item inline-flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300" href="https://github.com/srbilal12-cyber" target="_blank" rel="noopener noreferrer">
+                    <span>GitHub</span><span aria-hidden="true" class="text-emerald-500">↗</span>
+                  </a>
+                  <span class="connect-item text-slate-300 dark:text-slate-700" aria-hidden="true">•</span>
+                  <a class="connect-item inline-flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300" href="https://www.linkedin.com/in/muhammad-bilal-yousaf-a2a93140b" target="_blank" rel="noopener noreferrer">
+                    <span>LinkedIn</span><span aria-hidden="true" class="text-emerald-500">↗</span>
+                  </a>
+                  <span class="connect-item text-slate-300 dark:text-slate-700" aria-hidden="true">•</span>
+                  <a class="connect-item inline-flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300" href="mailto:srbilal12@gmail.com">
+                    <span>Email</span><span aria-hidden="true" class="text-emerald-500">↗</span>
+                  </a>
+                  <span class="connect-item text-slate-300 dark:text-slate-700" aria-hidden="true">•</span>
                 </div>
                 <div class="connect-group" aria-hidden="true">
-                  
+                  <span class="connect-item text-xs font-mono font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Connect</span>
+                  <a class="connect-item inline-flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300" href="https://github.com/srbilal12-cyber" target="_blank" rel="noopener noreferrer">
+                    <span>GitHub</span><span aria-hidden="true" class="text-emerald-500">↗</span>
+                  </a>
+                  <span class="connect-item text-slate-300 dark:text-slate-700" aria-hidden="true">•</span>
+                  <a class="connect-item inline-flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300" href="https://www.linkedin.com/in/muhammad-bilal-yousaf-a2a93140b" target="_blank" rel="noopener noreferrer">
+                    <span>LinkedIn</span><span aria-hidden="true" class="text-emerald-500">↗</span>
+                  </a>
+                  <span class="connect-item text-slate-300 dark:text-slate-700" aria-hidden="true">•</span>
+                  <a class="connect-item inline-flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300" href="mailto:srbilal12@gmail.com">
+                    <span>Email</span><span aria-hidden="true" class="text-emerald-500">↗</span>
+                  </a>
+                  <span class="connect-item text-slate-300 dark:text-slate-700" aria-hidden="true">•</span>
                 </div>
               </div>
             </div>
