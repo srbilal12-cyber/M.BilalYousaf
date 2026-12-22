@@ -444,6 +444,35 @@
     @media (prefers-reduced-motion:reduce){#portfolio-menu-panel,.profile-backdrop::before,.profile-backdrop::after,.profile-backdrop span{animation:none!important;transition:none!important}}
   </style>
 
+  <style id="desktop-only-layout-fixes">
+    /* Desktop/laptop-only corrections. Phone layout remains unchanged. */
+    @media (min-width: 768px) {
+      /* Keep the header clean: navigation is accessed through the Menu button. */
+      #site-header nav[aria-label="Main Navigation"] {
+        display: none !important;
+      }
+
+      /* Start the duplicated social-link marquee off-screen at the right edge. */
+      .connect-track {
+        animation: connectTrainRideFromRight 28s linear infinite;
+      }
+      @keyframes connectTrainRideFromRight {
+        from { transform: translateX(100%); }
+        to { transform: translateX(-50%); }
+      }
+
+      /* Anchor the orbit to the portrait stage so the photo sits at its centre. */
+      .profile-stage {
+        position: relative;
+      }
+      .profile-backdrop {
+        top: 44%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+    }
+  </style>
+
 </head>
 <body class="min-h-screen bg-slate-50 dark:bg-[#090d16] text-slate-800 dark:text-slate-100 antialiased selection:bg-emerald-500 selection:text-white transition-colors duration-200">
 
